@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAVELLE STORE | Online Bag Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo" onclick="showPage('home')">RAVELLE<span>.</span></div>
+    <nav id="main-nav">
+      <a href="#home" class="nav-link active" data-page="home">Beranda</a>
+      <a href="#products" class="nav-link" data-page="products">Produk</a>
+      <a href="#order" class="nav-link" data-page="order">Pemesanan</a>
+      <a href="#transaction" class="nav-link" data-page="transaction">Transaksi</a>
+      <a href="#about" class="nav-link" data-page="about">About</a>
+    </nav>
+    <button type="button" class="cart-button" onclick="showCart()">
+      🛍 Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <!-- HALAMAN 1: BERANDA -->
+  <main class="page-view hero active-page" id="page-home" data-page="home">
+    <div class="hero-text">
+      <p class="subtitle">YOUR EVERYDAY STYLE</p>
+      <h1>Find Your Perfect<br>Everyday Bag.</h1>
+      <p>
+        Temukan koleksi tas pilihan dengan desain elegan untuk melengkapi setiap aktivitasmu.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="shop-button" onclick="showPage('products')">
+          Shop Now →
+        </button>
+        <button type="button" class="secondary-button" onclick="showPage('transaction')">
+          Cek Transaksi
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/merchebrown.jpeg" alt="Koleksi tas RAVELLE STORE">
+    </div>
+  </main>
+
+  <!-- HALAMAN 2: PRODUK -->
+  <section class="page-view products-page" id="page-products" data-page="products">
+    <div class="category">
+      <h2>Our Collection</h2>
+      <div class="category-list">
+        <button type="button" class="category-btn active" data-category="all">All Bags</button>
+        <button type="button" class="category-btn" data-category="Backpack">Backpack</button>
+        <button type="button" class="category-btn" data-category="Tote Bag">Tote Bag</button>
+        <button type="button" class="category-btn" data-category="Handbag">Handbag</button>
+        <button type="button" class="category-btn" data-category="Shoulder bag">Shoulder bag</button>
+        <button type="button" class="category-btn" data-category="Sling Bag">Sling Bag</button>
+      </div>
+    </div>
+
+    <div class="products">
+      <div class="section-heading">
+        <p>HANDPICKED FOR YOU</p>
+        <h2>Our Best Collection</h2>
+      </div>
+      <div class="product-grid" id="product-list"></div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: PEMESANAN -->
+  <section class="page-view order-page" id="page-order" data-page="order">
+    <div class="section-heading">
+      <p>CHECKOUT & ORDER</p>
+      <h2>Form Pemesanan</h2>
+      <span>Lengkapi data pengiriman dan metode pembayaran untuk memproses pesananmu.</span>
+    </div>
+
+    <div class="order-page-container">
+      <div class="order-card-box">
+        <h3>Ringkasan Item Dipesan</h3>
+        <div id="checkout-summary" class="checkout-summary">
+          <p class="empty-note">Belum ada item yang dipilih untuk dipesan. Silakan pilih produk di menu Produk atau buka Keranjang.</p>
+        </div>
+        <button type="button" class="btn-cart full-width" onclick="showPage('products')">
+          + Pilih Produk Lain
+        </button>
+      </div>
+
+      <div class="order-card-box">
+        <h3>Data Penerima & Pembayaran</h3>
+        <form id="order-form">
+          <label for="customer-name">Nama Lengkap</label>
+          <input type="text" id="customer-name" placeholder="Masukkan nama lengkap" required>
+
+          <label for="customer-phone">Nomor HP / WhatsApp</label>
+          <input type="tel" id="customer-phone" placeholder="Contoh: 081234567890" required>
+
+          <label for="customer-address">Alamat Pengiriman</label>
+          <textarea id="customer-address" placeholder="Masukkan alamat lengkap (jalan, RT/RW, kelurahan, kota)" required></textarea>
+
+          <label for="paymentMethod">Metode Pembayaran</label>
+          <select id="paymentMethod" name="payment" required>
+            <option value="">Pilih Pembayaran</option>
+            <option value="Transfer Bank">Transfer Bank (BCA / Mandiri)</option>
+            <option value="E-Wallet">E-Wallet (GoPay / OVO / DANA)</option>
+            <option value="COD">COD (Bayar di Tempat)</option>
+          </select>
+
+          <button type="submit" class="checkout-btn">Buat Pesanan Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 4: TRANSAKSI -->
+  <section class="page-view transaction-section" id="page-transaction" data-page="transaction">
+    <div class="section-heading">
+      <p>ORDER MANAGEMENT</p>
+      <h2>Riwayat Transaksi</h2>
+      <span>Lihat status pesanan dan konfirmasi jika barang sudah diterima.</span>
+    </div>
+
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- HALAMAN 5: ABOUT -->
+  <section class="page-view about-page" id="page-about" data-page="about">
+    <div class="about">
+      <p class="subtitle">TENTANG KAMI</p>
+      <h2>About RAVELLE STORE</h2>
+      <p>
+        RAVELLE STORE menghadirkan berbagai pilihan tas dengan desain stylish,
+        kualitas pilihan, dan warna menarik untuk menemani aktivitas sehari-hari
+        maupun acara spesialmu.
+      </p>
+    </div>
+  </section>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div class="modal" id="product-modal">
+    <div class="modal-content">
+      <button type="button" class="close-btn" onclick="closeModal()">×</button>
+      <div class="detail-layout">
+        <div class="detail-gallery">
+          <div class="main-image">
+            <button type="button" class="slide-btn prev" onclick="changeSlide(-1)">❮</button>
+            <img id="detail-image" src="" alt="Foto produk">
+            <button type="button" class="slide-btn next" onclick="changeSlide(1)">❯</button>
+          </div>
+          <div class="thumbnail-list" id="thumbnail-list"></div>
+          <p class="slide-counter" id="slide-counter"></p>
+        </div>
+        <div class="detail-info">
+          <p class="detail-brand" id="detail-brand"></p>
+          <h2 id="detail-name"></h2>
+          <h3 id="detail-price"></h3>
+          <p id="detail-description"></p>
+
+          <label>Pilih Warna:</label>
+          <div class="color-list" id="color-list"></div>
+          <p id="selected-color"></p>
+
+          <label>Jumlah Barang:</label>
+          <div class="quantity">
+            <button type="button" onclick="changeQuantity(-1)">−</button>
+            <span id="quantity">1</span>
+            <button type="button" onclick="changeQuantity(1)">+</button>
+          </div>
+
+          <div class="purchase-actions">
+            <button type="button" id="detailAddCart" class="btn-cart">🛒 Tambah Keranjang</button>
+            <button type="button" id="detailBuyNow" class="btn-buy">Beli Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KERANJANG -->
+  <div class="modal" id="cart-modal">
+    <div class="cart-content">
+      <button type="button" class="close-btn" onclick="closeCart()">×</button>
+      <h2>Keranjang Belanja</h2>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        Total: <span id="cart-total">Rp0</span>
+      </div>
+      <button type="button" class="checkout-btn" onclick="checkout()">Lanjut ke Pemesanan</button>
+    </div>
+  </div>
+
+  <!-- MODAL PESANAN BERHASIL / INVOICE -->
+  <div class="modal" id="success-modal">
+    <div class="cart-content success-box">
+      <button type="button" class="close-btn" onclick="closeSuccess()">×</button>
+      <div class="success-icon">✓</div>
+      <h2>Pesanan Berhasil Dibuat!</h2>
+      <p class="success-subtitle">Terima kasih telah berbelanja di RAVELLE STORE.</p>
+      <div id="invoice-details" class="invoice-details"></div>
+      <div class="success-actions">
+        <button type="button" class="btn-cart" onclick="closeSuccessAndGo('products')">Belanja Lagi</button>
+        <button type="button" class="btn-buy" onclick="closeSuccessAndGo('transaction')">Lihat Transaksi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>RAVELLE STORE</h3>
+    <p>Find Your Style, Carry Your Story.</p>
+    <p>© 2026 RAVELLE STORE. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
